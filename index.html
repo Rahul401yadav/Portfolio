@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rahul Yadav — Data Science & Analytics</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Space+Mono:wght@400;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --midnight: #0a0e27;
+            --slate: #1a1f3a;
+            --azure: #00d4ff;
+            --electric: #6366f1;
+            --cream: #fef7ed;
+            --gold: #fbbf24;
+            --mist: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: var(--midnight);
+            color: var(--cream);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Animated gradient background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 20%, rgba(251, 191, 36, 0.08) 0%, transparent 50%);
+            animation: gradientShift 20s ease infinite;
+            z-index: -1;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(5%, 5%) rotate(120deg); }
+            66% { transform: translate(-5%, 5%) rotate(240deg); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 14, 39, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--mist);
+            z-index: 1000;
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        .logo {
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, var(--azure), var(--electric));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--azure);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 3rem 4rem;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 50px;
+            color: var(--azure);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .hero h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--azure) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: rgba(254, 247, 237, 0.7);
+            margin-bottom: 3rem;
+            font-weight: 300;
+            max-width: 700px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--electric), var(--azure));
+            color: var(--cream);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--cream);
+            border: 2px solid rgba(254, 247, 237, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(254, 247, 237, 0.05);
+            border-color: var(--azure);
+        }
+
+        /* Contact Bar */
+        .contact-bar {
+            display: flex;
+            gap: 2rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.85rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(254, 247, 237, 0.6);
+        }
+
+        .contact-item svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--azure);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 6rem 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .section-tag {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--azure);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.8rem;
+        }
+
+        .section-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--cream);
+            margin-bottom: 1rem;
+        }
+
+        .section-description {
+            font-size: 1.1rem;
+            color: rgba(254, 247, 237, 0.6);
+            max-width: 700px;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: rgba(26, 31, 58, 0.5);
+            border: 1px solid var(--mist);
+            border-radius: 16px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--electric), var(--azure));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 212, 255, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .project-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .project-card h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.8rem;
+            color: var(--cream);
+            margin-bottom: 1rem;
+        }
+
+        .project-card p {
+            color: rgba(254, 247, 237, 0.7);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tech-tag {
+            padding: 0.4rem 1rem;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: var(--azure);
+            font-family: 'Space Mono', monospace;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: rgba(26, 31, 58, 0.5);
+            border: 1px solid var(--mist);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .skill-card:hover {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(0, 212, 255, 0.2));
+            border-color: var(--azure);
+            transform: scale(1.05);
+        }
+
+        .skill-card h4 {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--cream);
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--electric), var(--azure));
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: rgba(26, 31, 58, 0.5);
+            border: 1px solid var(--mist);
+            border-radius: 12px;
+            animation: fadeInRight 0.8s ease;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -3.5rem;
+            top: 2rem;
+            width: 12px;
+            height: 12px;
+            background: var(--azure);
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(0, 212, 255, 0.2);
+        }
+
+        .timeline-date {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.6rem;
+            color: var(--cream);
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-role {
+            color: var(--azure);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-item ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .timeline-item li {
+            color: rgba(254, 247, 237, 0.7);
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .timeline-item li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--azure);
+        }
+
+        /* Certifications */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .cert-card {
+            background: rgba(26, 31, 58, 0.5);
+            border-left: 4px solid var(--electric);
+            padding: 1.8rem;
+            border-radius: 8px;
+        }
+
+        .cert-issuer {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+        }
+
+        .cert-card h4 {
+            font-size: 1.2rem;
+            color: var(--cream);
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-description {
+            font-size: 0.9rem;
+            color: rgba(254, 247, 237, 0.6);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(26, 31, 58, 0.8);
+            border-top: 1px solid var(--mist);
+            padding: 4rem 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--azure);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            color: rgba(254, 247, 237, 0.5);
+            font-size: 0.9rem;
+            font-family: 'Space Mono', monospace;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+            }
+
+            .hero {
+                padding: 6rem 1.5rem 3rem;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .projects-grid,
+            .skills-grid,
+            .cert-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline {
+                padding-left: 2rem;
+            }
+
+            .timeline-item::before {
+                left: -2.5rem;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+            }
+
+            .btn {
+                text-align: center;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .fade-in:nth-child(1) { animation-delay: 0.1s; }
+        .fade-in:nth-child(2) { animation-delay: 0.2s; }
+        .fade-in:nth-child(3) { animation-delay: 0.3s; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">RY_</div>
+        <div class="nav-links">
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#experience">Experience</a>
+            <a href="#certifications">Certifications</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-tag">Data Science Graduate • MSc Merit</span>
+            <h1>Rahul Yadav</h1>
+            <p class="hero-subtitle">
+                Transforming complex datasets into strategic business insights through advanced machine learning, statistical modeling, and intuitive data visualization.
+            </p>
+            <div class="hero-cta">
+                <a href="#experience" class="btn btn-primary">View My Work</a>
+                <a href="mailto:rahul401yadav@gmail.com" class="btn btn-secondary">Get in Touch</a>
+            </div>
+            <div class="contact-bar">
+                <div class="contact-item">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                    rahul401yadav@gmail.com
+                </div>
+                <div class="contact-item">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                    </svg>
+                    +44 7587790179
+                </div>
+                <div class="contact-item">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                    </svg>
+                    Colchester, UK
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="section-header">
+            <div class="section-tag">Featured Work</div>
+            <h2 class="section-title">Core Projects</h2>
+            <p class="section-description">
+                Academic and professional projects demonstrating end-to-end data science capabilities—from problem definition to deployment-ready solutions.
+            </p>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card fade-in">
+                <div class="project-label">MSc Research Project</div>
+                <h3>E-commerce Churn Prediction</h3>
+                <p>
+                    Developed an end-to-end machine learning pipeline using XGBoost to predict customer churn patterns. Implemented feature engineering strategies including purchase frequency analysis and customer lifetime value calculation, while addressing class imbalance through SMOTE techniques.
+                </p>
+                <div class="tech-stack">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">XGBoost</span>
+                    <span class="tech-tag">Scikit-Learn</span>
+                    <span class="tech-tag">Pandas</span>
+                </div>
+            </div>
+
+            <div class="project-card fade-in">
+                <div class="project-label">Predictive Analytics</div>
+                <h3>Retail Sales Forecasting</h3>
+                <p>
+                    Built time-series forecasting models using ARIMA and Prophet to predict weekly sales across multiple product categories. Automated the data pipeline to reduce manual analysis effort by 80% and surfaced seasonal patterns for campaign planning.
+                </p>
+                <div class="tech-stack">
+                    <span class="tech-tag">ARIMA</span>
+                    <span class="tech-tag">Prophet</span>
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Time-Series</span>
+                </div>
+            </div>
+
+            <div class="project-card fade-in">
+                <div class="project-label">Machine Learning</div>
+                <h3>Laptop Price Prediction</h3>
+                <p>
+                    Implemented and compared multiple regression algorithms (Linear Regression, Random Forest, XGBoost) on 1,300+ laptop entries. Achieved superior accuracy through strategic feature engineering and provided interpretable insights for business stakeholders.
+                </p>
+                <div class="tech-stack">
+                    <span class="tech-tag">Random Forest</span>
+                    <span class="tech-tag">Regression</span>
+                    <span class="tech-tag">Feature Engineering</span>
+                </div>
+            </div>
+
+            <div class="project-card fade-in">
+                <div class="project-label">Geospatial Analytics</div>
+                <h3>Crime & Climate Analysis</h3>
+                <p>
+                    Analyzed seasonal crime dynamics in Colchester using advanced time-series techniques and created interactive geospatial visualizations with Leaflet and Plotly to reveal location-based patterns and temporal trends.
+                </p>
+                <div class="tech-stack">
+                    <span class="tech-tag">R</span>
+                    <span class="tech-tag">Plotly</span>
+                    <span class="tech-tag">Leaflet</span>
+                    <span class="tech-tag">Geospatial</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="section-header">
+            <div class="section-tag">Technical Expertise</div>
+            <h2 class="section-title">Skills & Technologies</h2>
+            <p class="section-description">
+                Full-stack data science toolkit spanning statistical analysis, machine learning, business intelligence, and cloud technologies.
+            </p>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-card"><h4>Python (Pandas, NumPy)</h4></div>
+            <div class="skill-card"><h4>SQL & Snowflake</h4></div>
+            <div class="skill-card"><h4>Power BI & DAX</h4></div>
+            <div class="skill-card"><h4>Tableau</h4></div>
+            <div class="skill-card"><h4>R (Statistical Modeling)</h4></div>
+            <div class="skill-card"><h4>Machine Learning</h4></div>
+            <div class="skill-card"><h4>XGBoost & Random Forest</h4></div>
+            <div class="skill-card"><h4>Time-Series Analysis</h4></div>
+            <div class="skill-card"><h4>Regression Analysis</h4></div>
+            <div class="skill-card"><h4>Salesforce CRM</h4></div>
+            <div class="skill-card"><h4>Google Analytics</h4></div>
+            <div class="skill-card"><h4>GenAI / LLMs</h4></div>
+            <div class="skill-card"><h4>Data Storytelling</h4></div>
+            <div class="skill-card"><h4>Root Cause Analysis</h4></div>
+            <div class="skill-card"><h4>GDPR Compliance</h4></div>
+            <div class="skill-card"><h4>ETL Pipelines</h4></div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="section-header">
+            <div class="section-tag">Career Journey</div>
+            <h2 class="section-title">Professional Experience</h2>
+            <p class="section-description">
+                Proven track record of delivering data-driven insights across retail, telecommunications, and healthcare sectors.
+            </p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">September 2024 — Present</div>
+                <h3>Sainsbury's</h3>
+                <div class="timeline-role">Online & Trading Assistant</div>
+                <ul>
+                    <li>Optimize inventory accuracy and stock level management to enhance reporting reliability and reduce discrepancies across multiple store locations</li>
+                    <li>Partner with management teams to develop data-informed replenishment strategies that directly impact product availability and customer satisfaction</li>
+                    <li>Apply analytical problem-solving to identify and resolve order data inconsistencies, supporting operational efficiency improvements</li>
+                    <li>Recognized with internal "Own It" awards for accountability and performance excellence</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">March 2023 — September 2023</div>
+                <h3>Direct Connect Australia</h3>
+                <div class="timeline-role">Data & Reporting Associate</div>
+                <ul>
+                    <li>Designed and automated Power BI dashboards tracking leads, conversions, and revenue streams—providing sales managers with real-time pipeline visibility</li>
+                    <li>Conducted competitive market analysis using Excel to identify customer acquisition trends and pricing optimization opportunities</li>
+                    <li>Generated weekly sales performance reports with actionable insights on conversion rates and revenue growth trajectories</li>
+                    <li>Maintained high data quality standards within Salesforce CRM, ensuring accurate customer interaction tracking and follow-up workflows</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">July 2022 — February 2023</div>
+                <h3>GeBBS Healthcare Solutions</h3>
+                <div class="timeline-role">AR & Data Analyst</div>
+                <ul>
+                    <li>Performed comprehensive Root Cause Analysis (RCA) on medical claim rejections, collaborating with quality assurance teams to ensure ICD-10/CPT compliance</li>
+                    <li>Built and maintained executive-level performance dashboards in Excel and Power BI, enabling data-driven process improvements across operations</li>
+                    <li>Created automated daily reporting suites monitoring turnaround times, team productivity metrics, and payment trend analysis</li>
+                    <li>Analyzed claim volumes and denial patterns to identify process gaps and optimize workflow efficiency</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications">
+        <div class="section-header">
+            <div class="section-tag">Credentials</div>
+            <h2 class="section-title">Certifications</h2>
+            <p class="section-description">
+                Continuous learning through industry-recognized certifications in data science, AI, and business intelligence.
+            </p>
+        </div>
+        <div class="cert-grid">
+            <div class="cert-card">
+                <div class="cert-issuer">Forage</div>
+                <h4>GenAI Powered Data Analytics</h4>
+                <p class="cert-description">Advanced prompt engineering and predictive AI techniques for business analytics applications</p>
+            </div>
+            <div class="cert-card">
+                <div class="cert-issuer">Databricks</div>
+                <h4>Data Privacy & Governance</h4>
+                <p class="cert-description">GDPR compliance and secure data pipeline implementation for enterprise environments</p>
+            </div>
+            <div class="cert-card">
+                <div class="cert-issuer">Databricks</div>
+                <h4>Generative AI Fundamentals</h4>
+                <p class="cert-description">Core concepts and applications of large language models in data workflows</p>
+            </div>
+            <div class="cert-card">
+                <div class="cert-issuer">Google</div>
+                <h4>Google Analytics Certification</h4>
+                <p class="cert-description">Customer behavior tracking, web metrics analysis, and digital marketing analytics</p>
+            </div>
+            <div class="cert-card">
+                <div class="cert-issuer">Microsoft</div>
+                <h4>Power BI Data Transformation</h4>
+                <p class="cert-description">ETL processes, data cleaning, and transformation techniques in Power BI ecosystem</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="https://www.linkedin.com/in/rahul-yadav-3272021b6" target="_blank" title="LinkedIn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                </a>
+                <a href="mailto:rahul401yadav@gmail.com" title="Email">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"/>
+                    </svg>
+                </a>
+            </div>
+            <p class="copyright">© 2026 Rahul Yadav • Data Science & Analytics • Colchester, UK</p>
+        </div>
+    </footer>
+</body>
+</html>
